@@ -1,0 +1,454 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background: #170b15;
+    color: white;
+    text-align: center;
+}
+
+/* Birthday Opening */
+
+.hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    background:
+        radial-gradient(circle at top, #67213f, transparent 65%),
+        linear-gradient(135deg, #170b15, #351126, #170b15);
+}
+
+.content {
+    max-width: 750px;
+    padding: 50px 30px;
+    border: 1px solid #d68aab;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.06);
+    box-shadow: 0 0 50px rgba(236,85,151,0.15);
+    animation: appear 1.5s ease;
+}
+
+.small {
+    color: #f3b3cf;
+    letter-spacing: 5px;
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 7vw, 65px);
+    color: #fff0f5;
+    text-shadow: 0 0 25px #df76a5;
+}
+
+.hero h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 48px;
+    color: #ff9ec5;
+    margin: 20px;
+}
+
+.intro {
+    line-height: 2;
+    color: #f6dce8;
+    margin: 25px 0;
+    font-size: 16px;
+}
+
+/* Surprise Button */
+
+button {
+    background: linear-gradient(135deg, #e65c96, #9f285f);
+    color: white;
+    border: 1px solid #ffb5d4;
+    padding: 17px 35px;
+    border-radius: 40px;
+    font-size: 15px;
+    cursor: pointer;
+    box-shadow: 0 0 25px #c94d83;
+    transition: 0.4s;
+}
+
+button:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 0 35px #ff80b4;
+}
+
+/* Birthday Letter */
+
+#message {
+    background: linear-gradient(135deg, #fff0f5, #f8d3e2);
+    color: #60233f;
+    padding: 35px;
+    border-radius: 25px;
+    margin-top: 35px;
+    line-height: 2;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+    animation: appear 1s ease;
+}
+
+#message h2 {
+    color: #b83270;
+    font-family: 'Playfair Display', serif;
+}
+
+/* Memories Gallery */
+
+.memories {
+    padding: 100px 20px;
+    background: linear-gradient(180deg, #170b15, #391329);
+}
+
+.memories h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: #ffafd0;
+    margin-bottom: 15px;
+}
+
+.memories > p {
+    color: #e9bfd2;
+    margin-bottom: 40px;
+}
+
+.photo-box {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 30px;
+}
+
+.photo {
+    width: 230px;
+    height: 290px;
+    object-fit: cover;
+    border: 5px solid #f8d6e4;
+    border-radius: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+    transition: 0.5s;
+}
+
+.photo:hover {
+    transform: translateY(-12px) rotate(2deg);
+    box-shadow: 0 0 30px #ec79a9;
+}
+
+/* Footer */
+
+footer {
+    background: #10070f;
+    color: #f6a8c9;
+    padding: 35px;
+    line-height: 2;
+    border-top: 1px solid #74334f;
+}
+
+/* Floating Hearts */
+
+.heart {
+    position: fixed;
+    bottom: -30px;
+    font-size: 25px;
+    animation: floatUp 5s linear forwards;
+    pointer-events: none;
+    z-index: 10;
+}
+
+@keyframes floatUp {
+    0% {
+        transform: translateY(0) rotate(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hide Elements */
+
+.hidden {
+    display: none !important;
+}
+
+/* Mobile Design */
+
+@media(max-width: 600px) {
+    .content {
+        padding: 35px 18px;
+    }
+
+    .memories h2 {
+        font-size: 32px;
+    }
+
+    .photo {
+        width: 85%;
+        height: 300px;
+    }
+
+    #message {
+        padding: 22px;
+    }
+}/* Center Birthday Content */
+
+.hero {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.content {
+    width: 90%;
+    max-width: 750px;
+    margin: auto;
+    position: relative;
+    z-index: 2;
+}
+
+/* Center Memories */
+
+.memories {
+    width: 100%;
+    text-align: center;
+}
+
+.photo-box {
+    justify-content: center;
+    align-items: center;
+}
+
+/* Floating Balloons */
+
+.balloon {
+    position: fixed;
+    bottom: -100px;
+    font-size: 45px;
+    z-index: 1;
+    pointer-events: none;
+    animation: balloonFly 9s linear forwards;
+}
+
+@keyframes balloonFly {
+    0% {
+        transform: translateY(0) rotate(-10deg);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        transform: translateY(-55vh) rotate(10deg);
+    }
+
+    100% {
+        transform: translateY(-120vh) rotate(-10deg);
+        opacity: 0;
+    }
+}/* CINEMATIC NATURE BACKGROUND */
+
+body {
+    background: linear-gradient(
+        180deg,
+        #39204f,
+        #a65b87,
+        #f1a9bd
+    );
+}
+
+/* Background scenery */
+
+.scenery {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    z-index: 0;
+    pointer-events: none;
+    background: linear-gradient(
+        180deg,
+        #39204f,
+        #b477a0 65%,
+        #e5a9b8
+    );
+}
+
+/* Clouds */
+
+.cloud {
+    position: absolute;
+    width: 150px;
+    height: 48px;
+    background: #fff0fa;
+    border-radius: 50px;
+    opacity: 0.7;
+    filter: blur(2px);
+    box-shadow: 0 0 35px #ffffff;
+    animation: cloudMove 24s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+    content: "";
+    position: absolute;
+    background: #fff0fa;
+    border-radius: 50%;
+}
+
+.cloud::before {
+    width: 70px;
+    height: 70px;
+    top: -30px;
+    left: 25px;
+}
+
+.cloud::after {
+    width: 90px;
+    height: 90px;
+    top: -45px;
+    right: 20px;
+}
+
+.cloud1 {
+    top: 15%;
+    left: -180px;
+}
+
+.cloud2 {
+    top: 30%;
+    left: -250px;
+    transform: scale(0.7);
+    animation-delay: 7s;
+}
+
+.cloud3 {
+    top: 8%;
+    left: -200px;
+    transform: scale(0.9);
+    animation-delay: 13s;
+}
+
+@keyframes cloudMove {
+    from {
+        left: -250px;
+    }
+    to {
+        left: 110%;
+    }
+}
+
+/* Mountains */
+
+.mountain {
+    position: absolute;
+    bottom: 18%;
+    width: 65%;
+    height: 35%;
+    clip-path: polygon(
+        0 100%, 35% 10%, 48% 45%,
+        70% 0, 100% 100%
+    );
+}
+
+.mountain1 {
+    left: -10%;
+    background: linear-gradient(
+        135deg, #51385e, #25182f
+    );
+}
+
+.mountain2 {
+    right: -15%;
+    background: linear-gradient(
+        135deg, #80517c, #34223e
+    );
+    transform: scale(0.9);
+}
+
+/* Flowing River */
+
+.river {
+    position: absolute;
+    bottom: 0;
+    left: -25%;
+    width: 150%;
+    height: 30%;
+    background: linear-gradient(
+        180deg,
+        #8ed6d8,
+        #378eaa,
+        #174c77
+    );
+    border-radius: 50% 50% 0 0 / 18% 18% 0 0;
+    box-shadow: 0 -12px 35px #b3f5f5;
+    overflow: hidden;
+}
+
+.river::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+        170deg,
+        transparent 0 25px,
+        rgba(255,255,255,0.35) 27px 30px,
+        transparent 33px 55px
+    );
+    animation: waterFlow 4s linear infinite;
+}
+
+@keyframes waterFlow {
+    from {
+        background-position: 0 0;
+    }
+    to {
+        background-position: 150px 0;
+    }
+}
+
+/* Keep birthday content above scenery */
+
+.hero,
+.memories,
+footer {
+    position: relative;
+    z-index: 1;
+    background: transparent;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+}
